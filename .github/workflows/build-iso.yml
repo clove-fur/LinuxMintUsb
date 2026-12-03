@@ -2,6 +2,9 @@ name: Build LinuxMintUsb ISO
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/build-iso.yml]
 
 permissions:
   contents: read
