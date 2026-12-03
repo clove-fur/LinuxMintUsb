@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20">
+  <g id="active-center">
+    <circle cx="10" cy="10" r="8" fill="#7093b8" fill-opacity=".42"/>
+    <path d="M7 7h6v6H7z" stroke="#f3f8ff" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="hover-center" transform="translate(20)">
+    <circle cx="10" cy="10" r="8" fill="#527daa"/>
+    <path d="M7 7h6v6H7z" stroke="#ffffff" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

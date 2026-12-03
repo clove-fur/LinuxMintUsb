@@ -1,0 +1,3 @@
+#!/bin/sh
+# Ubiquity's OS-prober compatibility helper returns no results on the isolated installer.
+exit 0

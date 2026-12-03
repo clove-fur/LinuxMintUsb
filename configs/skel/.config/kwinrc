@@ -1,0 +1,17 @@
+[Compositing]
+Enabled=true
+Backend=OpenGL
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+
+[Effect-blur]
+BlurStrength=12
+NoiseStrength=2
+
+[org.kde.kdecoration2]
+ButtonsOnRight=IAX
+BorderSize=Normal
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__FrostyGlass

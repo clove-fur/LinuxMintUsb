@@ -1,0 +1,6 @@
+# LinuxMintUsb. UUIDs are resolved from the verified USB at install time.
+UUID=${ROOT_UUID} / ext4 defaults,noatime,nodiratime,commit=60,errors=remount-ro 0 1
+UUID=${ESP_UUID} /boot/efi vfat defaults,noatime,umask=0077 0 2
+tmpfs /tmp tmpfs rw,nosuid,nodev,mode=1777,size=768M 0 0
+tmpfs /var/tmp tmpfs rw,nosuid,nodev,mode=1777,size=384M 0 0
+tmpfs /var/log tmpfs rw,nosuid,nodev,mode=0755,size=128M 0 0

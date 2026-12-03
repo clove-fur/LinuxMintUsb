@@ -1,0 +1,85 @@
+name: Build LinuxMintUsb ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mintusb-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Free disk space and install the builder
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/powershell
+          sudo apt-get clean
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            curl wget squashfs-tools xorriso isolinux python3 shellcheck
+          df -h "$GITHUB_WORKSPACE"
+
+      - name: Validate source and build
+        run: |
+          shellcheck build.sh scripts/*.sh configs/sddm/casper-sddm \
+            configs/ubiquity/partman-storage-check configs/ubiquity/no-swapfile configs/ubiquity/os-prober
+          python3 -m py_compile scripts/*.py configs/ubiquity/storage.py
+          python3 -m unittest discover -s tests
+          sudo ./build.sh
+          cd dist
+          sha256sum --check linuxmint-22.3-kde-usb-amd64.iso.sha256
+
+      - name: Upload full ISO and checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: linuxmintusb-amd64
+          path: |
+            dist/linuxmint-22.3-kde-usb-amd64.iso
+            dist/linuxmint-22.3-kde-usb-amd64.iso.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Download the verified build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: linuxmintusb-amd64
+          path: dist
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: dist
+        run: |
+          iso=linuxmint-22.3-kde-usb-amd64.iso
+          sha256sum --check "$iso.sha256"
+          assets=("$iso" "$iso.sha256")
+          notes='Unpack the Actions artifact or download the ISO and SHA-256 from this release.'
+          if (( $(stat -c %s "$iso") >= 2147483648 )); then
+            split -b 1900M -d -a 3 "$iso" "$iso.part"
+            assets=("$iso".part[0-9][0-9][0-9] "$iso.sha256")
+            notes='GitHub limits individual release files to under 2 GiB. Download every ISO part and the SHA-256 file. Run: cat linuxmint-22.3-kde-usb-amd64.iso.part[0-9][0-9][0-9] > linuxmint-22.3-kde-usb-amd64.iso && sha256sum -c linuxmint-22.3-kde-usb-amd64.iso.sha256'
+          fi
+          tag="mintusb-22.3-${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA" \
+            --title "LinuxMintUsb 22.3 build ${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" \
+            --notes "$notes" --prerelease

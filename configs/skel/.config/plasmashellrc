@@ -1,0 +1,11 @@
+[PlasmaViews][Panel 2]
+alignment=132
+floating=1
+panelOpacity=2
+panelVisibility=1
+
+[PlasmaViews][Panel 2][Defaults]
+maxLength=540
+minLength=540
+offset=0
+thickness=56

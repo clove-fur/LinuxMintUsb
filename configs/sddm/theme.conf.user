@@ -1,0 +1,4 @@
+[General]
+type=image
+background=/usr/share/backgrounds/frosty-glass.svg
+showClock=true

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+    prereqs) exit 0 ;;
+esac
+live_user=mint
+awk -F: '$1 == "mint" && $3 == 1000 { found=1 } END { exit !found }' /root/etc/passwd || exit 0
+mkdir -p /root/etc/sddm.conf.d
+cat > /root/etc/sddm.conf.d/99-mintusb-live.conf <<LIVE
+[Autologin]
+User=$live_user
+Session=plasma.desktop
+Relogin=false
+LIVE

@@ -1,0 +1,13 @@
+/.cache/
+/dist/
+__pycache__/
+/work/
+/iso/
+*.iso
+*.squashfs
+*.img
+*.qcow2
+/chroot/
+/rootfs/
+/squashfs-root/
+*.partial

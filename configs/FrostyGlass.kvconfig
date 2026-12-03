@@ -1,0 +1,16 @@
+[General]
+composite=true
+translucent_windows=true
+reduce_window_opacity=18
+blurring=true
+blur_translucent=true
+popup_blurring=true
+
+[GeneralColors]
+window.color=#151d2b
+base.color=#101724
+text.color=#e5effb
+window.text.color=#e5effb
+button.text.color=#e5effb
+highlight.color=#416a99
+highlight.text.color=#ffffff

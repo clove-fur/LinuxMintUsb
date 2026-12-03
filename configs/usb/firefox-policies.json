@@ -1,0 +1,8 @@
+{
+  "policies": {
+    "Preferences": {
+      "browser.cache.disk.enable": {"Value": false, "Status": "locked"},
+      "browser.cache.memory.enable": {"Value": true, "Status": "locked"}
+    }
+  }
+}

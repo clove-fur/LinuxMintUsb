@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#08111f"/>
+      <stop offset=".62" stop-color="#233a56"/>
+      <stop offset="1" stop-color="#0b1425"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#d5eaff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#809aca" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d9eaff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#a7cae5" stop-opacity=".025"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1450" cy="210" rx="720" ry="540" fill="url(#light)"/>
+  <path d="M-120 925 L990 87 Q1017 67 1046 81 L1925 512 L1925 1040 L-120 1100Z" fill="url(#glass)" stroke="#d7ecff" stroke-opacity=".20"/>
+  <path d="M-90 1040 L1330 243 Q1355 227 1384 245 L1980 590 L1980 1110 L-90 1110Z" fill="url(#glass)" stroke="#d7ecff" stroke-opacity=".18"/>
+  <path d="M-90 1080 L1580 437 Q1602 429 1624 442 L2000 663 L2000 1140 L-90 1140Z" fill="url(#glass)" stroke="#d7ecff" stroke-opacity=".13"/>
+</svg>

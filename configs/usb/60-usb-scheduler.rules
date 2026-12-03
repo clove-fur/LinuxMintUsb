@@ -1,0 +1,2 @@
+# The kernel rejects unavailable scheduler names. Match only disks that offer mq-deadline.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_BUS}=="usb", ATTR{queue/scheduler}=="*mq-deadline*", ATTR{queue/scheduler}="mq-deadline"

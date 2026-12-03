@@ -1,0 +1,3 @@
+#!/bin/sh
+# Use zram exclusively. Keep the upstream hook's successful exit contract.
+exit 0
